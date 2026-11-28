@@ -89,7 +89,3 @@ Cada arquivo em `geracoes/` contém o registro completo de um exercício, com:
 O campo `conceito_nao_reconhecido` indica as gerações em que o detector de
 conceitos não reconheceu a formulação informada pelo participante, situação
 analisada na Seção 5.10.2 da monografia.
-
-## Monografia
-
-O texto completo está disponível em [INSERIR LINK].
