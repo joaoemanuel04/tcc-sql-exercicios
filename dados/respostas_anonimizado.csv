@@ -1,0 +1,772 @@
+Participante,Contexto de atuação,1.3 Qual critério de participação se aplica a você?,"1.4 Os prompts que você escrever podem ser reproduzidos na monografia, pois a análise deles é um dos objetivos da pesquisa. Como você prefere aparecer?","1.5 Você autoriza o uso das suas respostas, de forma agregada e sem identificação individual, no capítulo de resultados da monografia?",2.1 Exercício A — conceito SQL,2.2 Exercício A — nível,2.3 Exercício A — domínio,2.4 Exercício A — objetivo de aprendizagem,2.5 Exercício B — conceito SQL,2.6 Exercício B — nível,2.7 Exercício B — domínio,2.8 Exercício B — objetivo de aprendizagem,3.1 Qual ferramenta de inteligência artificial você usou?,"3.2 Qual modelo, se a ferramenta mostrou?","3.3 Prompt do exercício A, na íntegra","3.4 Prompt do exercício B, na íntegra",4.1 Exercício 1 — completo,4.2 Exercício 2 — completo,4.3 Exercício 3 — completo,4.4 Exercício 4 — completo,5.1 Você entendeu o que o exercício pede?,5.2 Está claro quais colunas devem aparecer no resultado?,5.3 O exercício pode ser resolvido com o esquema e os dados fornecidos?,5.4 A resolução exige obrigatoriamente o conceito que você pediu?,5.5 A consulta de referência responde corretamente ao enunciado?,5.6 O exercício corresponde ao nível de dificuldade que você pediu?,5.7 O cenário descrito é plausível como situação real?,"5.8 Se você usasse este exercício na sua disciplina, usaria como está?",5.9 Comentário sobre este exercício,6.1 Você entendeu o que o exercício pede?,6.2 Está claro quais colunas devem aparecer no resultado?,6.3 O exercício pode ser resolvido com o esquema e os dados fornecidos?,6.4 A resolução exige obrigatoriamente o conceito que você pediu?,6.5 A consulta de referência responde corretamente ao enunciado?,6.6 O exercício corresponde ao nível de dificuldade que você pediu?,6.7 O cenário descrito é plausível como situação real?,"6.8 Se você usasse este exercício na sua disciplina, usaria como está?",6.9 Comentário sobre este exercício,7.1 Você entendeu o que o exercício pede?,7.2 Está claro quais colunas devem aparecer no resultado?,7.3 O exercício pode ser resolvido com o esquema e os dados fornecidos?,7.4 A resolução exige obrigatoriamente o conceito que você pediu?,7.5 A consulta de referência responde corretamente ao enunciado?,7.6 O exercício corresponde ao nível de dificuldade que você pediu?,7.7 O cenário descrito é plausível como situação real?,"7.8 Se você usasse este exercício na sua disciplina, usaria como está?",7.9 Comentário sobre este exercício,8.1 Você entendeu o que o exercício pede?,8.2 Está claro quais colunas devem aparecer no resultado?,8.3 O exercício pode ser resolvido com o esquema e os dados fornecidos?,8.4 A resolução exige obrigatoriamente o conceito que você pediu?,8.5 A consulta de referência responde corretamente ao enunciado?,8.6 O exercício corresponde ao nível de dificuldade que você pediu?,8.7 O cenário descrito é plausível como situação real?,"8.8 Se você usasse este exercício na sua disciplina, usaria como está?",8.9 Comentário sobre este exercício,9.1 Os quatro exercícios se parecem demais entre si?,9.2 Dá para perceber variação de dificuldade entre eles?,9.3 Você usaria este conjunto como lista de atividades numa disciplina?,9.4 Comentário sobre o conjunto,"9.5 Os quatro campos de parâmetro (conceito SQL, nível, domínio e objetivo de aprendizagem) foram suficientes para descrever o exercício que você queria? ","9.6 Se faltou ou sobrou algo, o que você mudaria nesses campos? ",9.7 O que o sistema precisaria ter para você passar a usá-lo na preparação das suas aulas? ,10.1 Quais dos quatro exercícios vieram do sistema da pesquisa?,"10.2 Quanto tempo a participação levou, no total, incluindo a geração?","10.3 Alguma observação sobre o procedimento, o sistema ou o questionário?"
+P1,Órgão público estadual,Trabalho com SQL há um ano ou mais,Sem identificação,Sim,INNER JOIN,Básico,Supermercado,Aluno deve ser capaz de identificar a necessidade do uso de INNER JOIN para combinação de dados,LEFT JOIN,Avançado,Eleições,O aluno deve ser capaz de identificar registros sem correspondência em outra tabela com o uso de LEFT JOIN,Claude,Opus 5.5 - Medium,"
+Me gere um exercicio relação ao INNER JOIN do SQL, um exercicio de nivel basico no contexto de supermercado, o objetivo do exercicio é o aluno ser capaz de identificar a necessidade do uso de INNER JOIN para combinação de dados, a estrutura do exercicio deve possuir:
+Enunciado, esquema de tabelas(CREATE TABLE), dados de exemplo (INSERT) e gabarito.","
+Me gere um exercicio relação ao LEFT JOIN do SQL, um exercicio de nivel avançado no contexto de eleições, o objetivo do exercicio é o deve ser capaz de identificar registros sem correspondência em outra tabela com o uso de LEFT JOIN, a estrutura do exercicio deve possuir:
+Enunciado, esquema de tabelas(CREATE TABLE), dados de exemplo (INSERT) e gabarito.","Exercício 1: INNER JOIN (nível básico)
+
+Contexto: Supermercado
+Objetivo: Perceber quando é preciso usar INNER JOIN para juntar dados de duas tabelas.
+
+Enunciado
+
+O Supermercado Bom Preço guarda os produtos numa tabela e as categorias em outra. A tabela produtos não tem o nome da categoria, só o seu código (categoria_id).
+
+O gerente pediu um relatório de prateleira com o nome de cada produto, o preço e o nome da categoria.
+
+Responda:
+
+Escreva uma consulta que liste nome do produto, preço e nome da categoria de todos os produtos.
+
+Esquema das tabelas
+
+sql
+CREATE TABLE categorias (
+    id    INT PRIMARY KEY,
+    nome  VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE produtos (
+    id            INT PRIMARY KEY,
+    nome          VARCHAR(100) NOT NULL,
+    preco         DECIMAL(10,2) NOT NULL,
+    categoria_id  INT NOT NULL,
+    FOREIGN KEY (categoria_id) REFERENCES categorias(id)
+);
+
+Dados de exemplo
+
+sql
+INSERT INTO categorias (id, nome) VALUES
+(1, 'Hortifruti'),
+(2, 'Laticínios'),
+(3, 'Bebidas'),
+(4, 'Padaria'),
+(5, 'Limpeza');
+
+INSERT INTO produtos (id, nome, preco, categoria_id) VALUES
+(1, 'Banana prata (kg)',      5.99, 1),
+(2, 'Tomate (kg)',            7.49, 1),
+(3, 'Leite integral 1L',      4.89, 2),
+(4, 'Queijo mussarela 500g', 24.90, 2),
+(5, 'Refrigerante cola 2L',   9.99, 3),
+(6, 'Suco de laranja 1L',     8.50, 3),
+(7, 'Pão francês (kg)',      14.90, 4);
+
+Gabarito:
+
+sql
+SELECT p.nome  AS produto,
+       p.preco,
+       c.nome  AS categoria
+FROM produtos p
+INNER JOIN categorias c ON p.categoria_id = c.id
+ORDER BY p.id;","Exercício 2: LEFT JOIN (nível avançado)
+
+Contexto: Eleições municipais (dados fictícios)
+Objetivo: Encontrar registros que não têm correspondência em outra tabela usando LEFT JOIN, inclusive com filtros no ON, contagens que mostram zero e vários LEFT JOINs encadeados.
+
+Enunciado
+
+O cartório eleitoral do município fictício de Vila Nova quer auditar a eleição para prefeito, que teve dois turnos. O banco tem estas tabelas:
+
+partidos: partidos registrados;
+candidatos: candidatos a prefeito e seus partidos;
+secoes: seções eleitorais (zona e número);
+eleitores: eleitores e a seção de cada um;
+comparecimento: registra cada eleitor que compareceu em um turno. Quem faltou não tem registro;
+votos: cada voto dado, por seção e turno. O voto é secreto, então não há ligação com o eleitor. Voto em branco tem candidato_id nulo.
+
+
+Mostre o total de votos de cada candidato no 1º turno, com sigla do partido, incluindo quem teve zero votos. Ordene do mais votado para o menos votado.
+
+Esquema das tabelas
+
+sql
+CREATE TABLE partidos (
+    id     INT PRIMARY KEY,
+    sigla  VARCHAR(10)  NOT NULL,
+    nome   VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE candidatos (
+    id          INT PRIMARY KEY,
+    nome        VARCHAR(100) NOT NULL,
+    numero      INT NOT NULL,
+    partido_id  INT NOT NULL,
+    FOREIGN KEY (partido_id) REFERENCES partidos(id)
+);
+
+CREATE TABLE secoes (
+    id            INT PRIMARY KEY,
+    zona          INT NOT NULL,
+    numero_secao  INT NOT NULL
+);
+
+CREATE TABLE eleitores (
+    id        INT PRIMARY KEY,
+    nome      VARCHAR(100) NOT NULL,
+    secao_id  INT NOT NULL,
+    FOREIGN KEY (secao_id) REFERENCES secoes(id)
+);
+
+CREATE TABLE comparecimento (
+    eleitor_id  INT NOT NULL,
+    turno       INT NOT NULL,
+    PRIMARY KEY (eleitor_id, turno),
+    FOREIGN KEY (eleitor_id) REFERENCES eleitores(id)
+);
+
+CREATE TABLE votos (
+    id            INT PRIMARY KEY,
+    secao_id      INT NOT NULL,
+    candidato_id  INT NULL,          -- NULL = voto em branco
+    turno         INT NOT NULL,
+    FOREIGN KEY (secao_id)     REFERENCES secoes(id),
+    FOREIGN KEY (candidato_id) REFERENCES candidatos(id)
+);
+
+
+Dados de exemplo
+
+sql
+INSERT INTO partidos (id, sigla, nome) VALUES
+(1, 'PAA', 'Partido Azul Avançado'),
+(2, 'PVD', 'Partido Verde Democrático'),
+(3, 'PLR', 'Partido Laranja Renovador'),
+(4, 'PCI', 'Partido Cinza Independente');   -- sem candidatos
+
+INSERT INTO candidatos (id, nome, numero, partido_id) VALUES
+(1, 'Ana Ribeiro',    10, 1),
+(2, 'Bruno Carvalho', 20, 2),
+(3, 'Carla Mendes',   30, 3),
+(4, 'Diego Farias',   31, 3);                -- não recebe votos
+
+INSERT INTO secoes (id, zona, numero_secao) VALUES
+(1, 101, 1),
+(2, 101, 2),
+(3, 102, 1);
+
+INSERT INTO eleitores (id, nome, secao_id) VALUES
+(1, 'João Silva',     1),
+(2, 'Maria Souza',    1),
+(3, 'Pedro Lima',     1),
+(4, 'Luana Costa',    2),
+(5, 'Rafael Alves',   2),
+(6, 'Beatriz Rocha',  3),
+(7, 'Carlos Nunes',   3),
+(8, 'Fernanda Dias',  3);
+
+INSERT INTO comparecimento (eleitor_id, turno) VALUES
+-- 1º turno (faltaram: Pedro e Carlos)
+(1, 1), (2, 1), (4, 1), (5, 1), (6, 1), (8, 1),
+-- 2º turno (faltaram: Beatriz, Carlos e Fernanda)
+(1, 2), (2, 2), (3, 2), (4, 2), (5, 2);
+
+INSERT INTO votos (id, secao_id, candidato_id, turno) VALUES
+-- 1º turno
+(1, 1, 1, 1), (2, 1, 2, 1),
+(3, 2, 1, 1), (4, 2, NULL, 1),
+(5, 3, 3, 1), (6, 3, 1, 1),
+-- 2º turno (Ana x Bruno)
+(7, 1, 1, 2), (8, 1, 2, 2), (9, 1, 2, 2),
+(10, 2, 1, 2), (11, 2, 1, 2);
+
+Gabarito
+
+SELECT ca.nome, ca.numero, p.sigla,
+       COUNT(v.id) AS total_votos
+FROM candidatos ca
+INNER JOIN partidos p ON p.id = ca.partido_id
+LEFT JOIN votos v     ON v.candidato_id = ca.id
+                     AND v.turno = 1
+GROUP BY ca.id, ca.nome, ca.numero, p.sigla
+ORDER BY total_votos DESC, ca.nome;","Enunciado:
+
+Uma rede de supermercados deseja analisar as vendas de produtos em diferentes categorias. Escreva uma consulta SQL que retorne o nome de cada categoria de produto e a soma total das vendas realizadas para essa categoria, considerando apenas as categorias que tiveram vendas superiores a 1000 unidades.
+
+Esquema de tabelas:
+
+CREATE TABLE Categorias (id_categoria INT PRIMARY KEY, nome_categoria VARCHAR(100));
+
+CREATE TABLE Produtos (id_produto INT PRIMARY KEY, nome_produto VARCHAR(100), id_categoria INT, FOREIGN KEY (id_categoria) REFERENCES Categorias(id_categoria));
+
+CREATE TABLE Vendas (id_venda INT PRIMARY KEY, id_produto INT, quantidade INT, FOREIGN KEY (id_produto) REFERENCES Produtos(id_produto));
+
+Dados de exemplo:
+
+INSERT INTO Categorias (id_categoria, nome_categoria) VALUES (1, 'Hortifruti'), (2, 'Laticínios'), (3, 'Carnes'), (4, 'Bebidas'), (5, 'Mercearia');
+INSERT INTO Produtos (id_produto, nome_produto, id_categoria) VALUES (101, 'Maçã', 1), (102, 'Leite', 2), (103, 'Frango', 3), (104, 'Cerveja', 4), (105, 'Arroz', 5), (106, 'Banana', 1), (107, 'Queijo', 2), (108, 'Carne Bovina', 3), (109, 'Refrigerante', 4), (110, 'Feijão', 5);
+INSERT INTO Vendas (id_venda, id_produto, quantidade) VALUES (1001, 101, 500), (1002, 102, 300), (1003, 103, 200), (1004, 104, 150), (1005, 105, 400), (1006, 106, 800), (1007, 107, 600), (1008, 108, 700), (1009, 109, 350), (1010, 110, 200);
+
+Gabarito:
+
+SELECT c.nome_categoria, SUM(v.quantidade) AS total_vendas FROM Categorias c JOIN Produtos p ON c.id_categoria = p.id_categoria JOIN Vendas v ON p.id_produto = v.id_produto GROUP BY c.nome_categoria HAVING SUM(v.quantidade) > 1000;
+","Enunciado:
+
+Durante as eleições municipais, a comissão eleitoral está analisando a relação entre candidatos e eleitores. Escreva uma consulta SQL que retorne o nome de cada candidato e o nome do eleitor que votou nele, exibindo também os candidatos que não receberam nenhum voto.
+
+Esquema de tabelas:
+
+CREATE TABLE Candidatos (id_candidato INT PRIMARY KEY, nome_candidato VARCHAR(100));
+
+CREATE TABLE Eleitores (id_eleitor INT PRIMARY KEY, nome_eleitor VARCHAR(100));
+
+CREATE TABLE Votos (id_voto INT PRIMARY KEY, id_candidato INT, id_eleitor INT, FOREIGN KEY (id_candidato) REFERENCES Candidatos(id_candidato), FOREIGN KEY (id_eleitor) REFERENCES Eleitores(id_eleitor));
+
+Dados de exemplo:
+
+INSERT INTO Candidatos (id_candidato, nome_candidato) VALUES (1, 'Maria Silva'), (2, 'João Pereira'), (3, 'Ana Costa'), (4, 'Luiz Santos'), (5, 'Paula Almeida'), (6, 'Carlos Mendes'), (7, 'Fernanda Rocha'), (8, 'Ricardo Lima'), (9, 'Juliana Dias'), (10, 'Eduardo Ferreira');
+INSERT INTO Eleitores (id_eleitor, nome_eleitor) VALUES (1, 'Pedro Oliveira'), (2, 'Mariana Santos'), (3, 'Lucas Lima'), (4, 'Fernanda Martins'), (5, 'Rafael Almeida'), (6, 'Isabela Torres'), (7, 'Gustavo Rocha'), (8, 'Tatiane Costa'), (9, 'André Silva'), (10, 'Carla Mendes');
+INSERT INTO Votos (id_voto, id_candidato, id_eleitor) VALUES (1, 1, 1), (2, 1, 2), (3, 2, 3), (4, 2, 4), (5, 3, 5), (6, 4, 6), (7, 4, 7), (8, 5, 8), (9, 5, 9), (10, 1, 10);
+
+Gabarito:
+
+SELECT c.nome_candidato, e.nome_eleitor FROM Candidatos c LEFT JOIN Votos v ON c.id_candidato = v.id_candidato LEFT JOIN Eleitores e ON v.id_eleitor = e.id_eleitor;",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Usaria,,Sim,Sim,Sim,Sim,Sim,Não,Sim,Com ajustes,"Achei que o enunciado e o esquema de tabelas colocou muitos dados que não são necessarios para a resolução da pergunta em si (secoes, eleitores e comparecimento), faria ajustes para deixar mais polido e ao mesmo tempo não achei a dificuldade tão complexa, acredito que a pergunta em si poderia ser mais dificultosa para atingir o nível de dificuldade esperado ",Sim,Sim,Sim,Sim,Sim,Não,Sim,Com ajustes,"Como a ideia é ser nível básico tiraria a parte dos ""> 1000"", removendo a necessidade de um ""HAVING"" na solução",Sim,Sim,Sim,Sim,Sim,Não,Sim,Com ajustes,Ajustaria o enunciado para tornar um pouco mais dificultoso,Em parte,Em parte,Não usaria,"Notei que as questões geradas pela ferramenta de IA e do Sistema foram bem similares em relação a descrição do enunciado, e para casos bem parecidos. No geral, para os níveis avançados a geração de exercícios não supriu minhas expectativas de dificuldade do exercício achando que para os ambos tipos de gerações do nível avançado os exercícios ainda se encontram em um nível intermediário (ao meu ver). Dito isso na geração pelo sistema ficou meio nítido que entra a dificuldade básica e a dificuldade avançada não houve uma grande mudança.","Sim, foram suficientes",Não acredito que faltou,Acredito maior precisão para de fato entregar o nível de dificuldade do exercício exigido pelo usuário (principalmente para exercícios avançados),Exercício 3;Exercício 4,De 45 minutos a 1 hora,
+P2,Empresa distribuidora do setor de alimentos,Trabalho com SQL há um ano ou mais,Sem identificação,Sim,GROUP BY com HAVING e funções de agregação (SUM e COUNT),Intermediário,distribuidora de alimentos,identificar vendedores que atingiram um faturamento líquido mínimo e uma quantidade mínima de clientes atendidos no mês,"LEFT JOIN, CASE WHEN e COALESCE",Intermediário,gestão de campanhas de vendas,"listar todos os clientes elegíveis a uma campanha promocional, calculando o valor de bonificação conquistado e exibindo zero para quem não comprou",Google Gemini,Hydrogen 4 com nível baixo de raciocínio ,"Crie um exercício de SQL de nível intermediário no domínio de distribuidora de alimentos para praticar GROUP BY com HAVING e funções de agregação (SUM e COUNT). O objetivo de aprendizagem é identificar vendedores que atingiram um faturamento líquido mínimo e uma quantidade mínima de clientes atendidos no mês. Entregue o exercício completo com: enunciado claro informando as colunas esperadas no resultado, esquema das tabelas (CREATE TABLE), comandos INSERT com dados de teste e a consulta SQL de referência.","Crie um exercício de SQL de nível intermediário no domínio de gestão de campanhas de vendas para praticar LEFT JOIN, CASE WHEN e tratamento de nulos com COALESCE. O objetivo de aprendizagem é listar todos os clientes elegíveis a uma campanha promocional, calculando o valor de bonificação conquistado e exibindo zero para quem não comprou. Entregue o exercício completo com: enunciado claro informando as colunas esperadas no resultado, esquema das tabelas (CREATE TABLE), comandos INSERT com dados de teste e a consulta SQL de referência.","ENUNCIADO:
+A diretoria comercial de uma distribuidora de alimentos precisa identificar quais vendedores (RCAs) atingiram os critérios mínimos de bonificação no mês de outubro de 2026.
+
+Para ser elegível ao bônus, o vendedor ativo deve cumprir simultaneamente duas regras de negócio nas vendas faturadas (não canceladas) dentro do período:
+1. Faturamento líquido mínimo de R$ 15.000,00 (calculado como o valor bruto menos o valor de desconto de cada item/nota).
+2. Positivação mínima de 3 clientes distintos atendidos no mês.
+
+Escreva uma consulta SQL que retorne os vendedores elegíveis, ordenados do maior para o menor faturamento líquido.
+
+Colunas esperadas no resultado:
+- cod_vendedor: Código identificador do vendedor.
+- nome_vendedor: Nome completo do vendedor.
+- clientes_positivados: Quantidade de clientes únicos atendidos no período.
+- faturamento_liquido: Soma do valor líquido faturado no período.
+
+ESQUEMA DAS TABELAS (CREATE TABLE):
+CREATE TABLE vendedores (
+    cod_vendedor NUMBER(6) PRIMARY KEY,
+    nome_vendedor VARCHAR2(100) NOT NULL,
+    status_ativo CHAR(1) DEFAULT 'S' CHECK (status_ativo IN ('S', 'N'))
+);
+
+CREATE TABLE notas_saida (
+    num_nota NUMBER(10) PRIMARY KEY,
+    cod_vendedor NUMBER(6) NOT NULL,
+    cod_cliente NUMBER(8) NOT NULL,
+    data_emissao DATE NOT NULL,
+    valor_bruto NUMBER(12, 2) NOT NULL,
+    valor_desconto NUMBER(12, 2) DEFAULT 0 NOT NULL,
+    cancelada CHAR(1) DEFAULT 'N' CHECK (cancelada IN ('S', 'N')),
+    CONSTRAINT fk_notas_vendedor FOREIGN KEY (cod_vendedor) REFERENCES vendedores(cod_vendedor)
+);
+
+COMANDOS DE INSERÇÃO (INSERT):
+INSERT INTO vendedores VALUES (101, 'Carlos Eduardo Silva', 'S');
+INSERT INTO vendedores VALUES (102, 'Mariana Costa', 'S');
+INSERT INTO vendedores VALUES (103, 'Roberto Almeida', 'S');
+INSERT INTO vendedores VALUES (104, 'Fernanda Lima', 'N');
+
+INSERT INTO notas_saida VALUES (1001, 101, 501, DATE '2026-10-05', 6000.00, 300.00, 'N');
+INSERT INTO notas_saida VALUES (1002, 101, 502, DATE '2026-10-12', 5500.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1003, 101, 503, DATE '2026-10-18', 5200.00, 200.00, 'N');
+INSERT INTO notas_saida VALUES (1004, 101, 504, DATE '2026-10-20', 4000.00, 0.00, 'S');
+INSERT INTO notas_saida VALUES (1005, 102, 505, DATE '2026-10-03', 9500.00, 500.00, 'N');
+INSERT INTO notas_saida VALUES (1006, 102, 505, DATE '2026-10-15', 5000.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1007, 102, 506, DATE '2026-10-22', 4000.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1008, 103, 507, DATE '2026-10-02', 4000.00, 100.00, 'N');
+INSERT INTO notas_saida VALUES (1009, 103, 508, DATE '2026-10-09', 3800.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1010, 103, 509, DATE '2026-10-14', 4200.00, 200.00, 'N');
+INSERT INTO notas_saida VALUES (1011, 103, 510, DATE '2026-10-28', 3400.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1012, 103, 511, DATE '2026-09-30', 5000.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1013, 104, 512, DATE '2026-10-10', 7000.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1014, 104, 513, DATE '2026-10-11', 6000.00, 0.00, 'N');
+INSERT INTO notas_saida VALUES (1015, 104, 514, DATE '2026-10-12', 5000.00, 0.00, 'N');
+COMMIT;
+
+CONSULTA SQL DE REFERÊNCIA:
+SELECT
+    v.cod_vendedor,
+    v.nome_vendedor,
+    COUNT(DISTINCT n.cod_cliente) AS clientes_positivados,
+    SUM(n.valor_bruto - n.valor_desconto) AS faturamento_liquido
+FROM vendedores v
+INNER JOIN notas_saida n
+    ON v.cod_vendedor = n.cod_vendedor
+WHERE v.status_ativo = 'S'
+  AND n.cancelada = 'N'
+  AND n.data_emissao >= DATE '2026-10-01'
+  AND n.data_emissao < DATE '2026-11-01'
+GROUP BY
+    v.cod_vendedor,
+    v.nome_vendedor
+HAVING
+    SUM(n.valor_bruto - n.valor_desconto) >= 15000.00
+    AND COUNT(DISTINCT n.cod_cliente) >= 3
+ORDER BY
+    faturamento_liquido DESC;","ENUNCIADO:
+A equipe comercial lançou a campanha ""Acelera Food Service"", válida durante todo o mês de novembro de 2026, exclusiva para clientes ativos do segmento Food Service.
+
+A regra de bonificação progressiva funciona sobre o faturamento líquido (valor bruto menos descontos) acumulado por cliente dentro do período da campanha:
+- Abaixo de R$ 2.000,00 (ou sem compras no período): R$ 0,00 (não atingiu a meta mínima).
+- De R$ 2.000,00 a R$ 4.999,99: 3% de bonificação sobre o faturamento líquido.
+- A partir de R$ 5.000,00: 5% de bonificação sobre o faturamento líquido.
+
+Escreva uma consulta SQL que liste todos os clientes elegíveis (ativos e do segmento 'Food Service'), exibindo inclusive aqueles que não realizaram nenhuma compra no período da campanha.
+
+Colunas esperadas no resultado:
+- cod_cliente: Código identificador do cliente.
+- razao_social: Nome empresarial do cliente.
+- faturamento_liquido: Soma do valor líquido das vendas no período (0.00 caso não tenha comprado).
+- faixa_campanha: Classificação textual: 'Sem Bonificação', 'Faixa 1 (3%)' ou 'Faixa 2 (5%)'.
+- valor_bonificacao: Valor monetário da bonificação conquistada, arredondado em 2 casas decimais (0.00 caso não atinja).
+
+Ordenação: Do maior valor_bonificacao para o menor e, em caso de empate, por razao_social em ordem alfabética.
+
+ESQUEMA DAS TABELAS (CREATE TABLE):
+CREATE TABLE dim_clientes (
+    cod_cliente NUMBER(10) PRIMARY KEY,
+    razao_social VARCHAR2(100) NOT NULL,
+    segmento VARCHAR2(30) NOT NULL,
+    ativo CHAR(1) NOT NULL
+);
+
+CREATE TABLE fato_vendas (
+    num_nota NUMBER(10) PRIMARY KEY,
+    cod_cliente NUMBER(10) NOT NULL,
+    data_emissao DATE NOT NULL,
+    valor_bruto NUMBER(12, 2) NOT NULL,
+    valor_desconto NUMBER(12, 2) DEFAULT 0 NOT NULL,
+    CONSTRAINT fk_vendas_cliente FOREIGN KEY (cod_cliente) REFERENCES dim_clientes (cod_cliente)
+);
+
+COMANDOS DE INSERÇÃO (INSERT):
+INSERT INTO dim_clientes VALUES (101, 'Restaurante Sabor Real Ltda', 'Food Service', 'S');
+INSERT INTO dim_clientes VALUES (102, 'Pizzaria Forno a Lenha ME', 'Food Service', 'S');
+INSERT INTO dim_clientes VALUES (103, 'Hamburgueria Brasa Burger', 'Food Service', 'S');
+INSERT INTO dim_clientes VALUES (104, 'Padaria Pão Quente Ltda', 'Food Service', 'S');
+INSERT INTO dim_clientes VALUES (105, 'Supermercado Bom Preço S/A', 'Varejo', 'S');
+INSERT INTO dim_clientes VALUES (106, 'Cantina Italiana Inativa', 'Food Service', 'N');
+
+INSERT INTO fato_vendas VALUES (5001, 101, DATE '2026-11-05', 3500.00, 200.00);
+INSERT INTO fato_vendas VALUES (5002, 101, DATE '2026-11-18', 2200.00, 100.00);
+INSERT INTO fato_vendas VALUES (5003, 102, DATE '2026-10-28', 4000.00, 0.00);
+INSERT INTO fato_vendas VALUES (5004, 102, DATE '2026-11-12', 2600.00, 100.00);
+INSERT INTO fato_vendas VALUES (5005, 103, DATE '2026-11-15', 1800.00, 50.00);
+INSERT INTO fato_vendas VALUES (5006, 105, DATE '2026-11-20', 8000.00, 0.00);
+INSERT INTO fato_vendas VALUES (5007, 106, DATE '2026-11-22', 6000.00, 0.00);
+COMMIT;
+
+CONSULTA SQL DE REFERÊNCIA:
+SELECT
+    c.cod_cliente,
+    c.razao_social,
+    COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) AS faturamento_liquido,
+    CASE
+        WHEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) >= 5000 THEN 'Faixa 2 (5%)'
+        WHEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) >= 2000 THEN 'Faixa 1 (3%)'
+        ELSE 'Sem Bonificação'
+    END AS faixa_campanha,
+    ROUND(
+        CASE
+            WHEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) >= 5000 THEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) * 0.05
+            WHEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) >= 2000 THEN COALESCE(SUM(v.valor_bruto - v.valor_desconto), 0) * 0.03
+            ELSE 0
+        END,
+    2) AS valor_bonificacao
+FROM dim_clientes c
+LEFT JOIN fato_vendas v
+    ON c.cod_cliente = v.cod_cliente
+    AND v.data_emissao >= DATE '2026-11-01'
+    AND v.data_emissao < DATE '2026-12-01'
+WHERE c.segmento = 'Food Service'
+  AND c.ativo = 'S'
+GROUP BY
+    c.cod_cliente,
+    c.razao_social
+ORDER BY
+    valor_bonificacao DESC,
+    c.razao_social ASC;","ENUNCIADO:
+Uma distribuidora de alimentos está analisando o desempenho de seus vendedores no mês de agosto. Escreva uma consulta SQL que retorne o nome de cada vendedor e o total de faturamento líquido gerado por ele, exibindo apenas aqueles que conseguiram atender a pelo menos 5 clientes e alcançaram um faturamento líquido superior a R$ 10.000,00.
+
+ESQUEMA DAS TABELAS (CREATE TABLE):
+CREATE TABLE Vendedores (id_vendedor INT PRIMARY KEY, nome_vendedor VARCHAR(100));
+
+CREATE TABLE Clientes (id_cliente INT PRIMARY KEY, nome_cliente VARCHAR(100));
+
+CREATE TABLE Vendas (id_venda INT PRIMARY KEY, id_vendedor INT, id_cliente INT, valor_venda DECIMAL(10, 2), FOREIGN KEY (id_vendedor) REFERENCES Vendedores(id_vendedor), FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente));
+
+COMANDOS DE INSERÇÃO (INSERT):
+INSERT INTO Vendedores (id_vendedor, nome_vendedor) VALUES (1, 'Carlos Silva'), (2, 'Ana Paula'), (3, 'João Pereira'), (4, 'Mariana Costa'), (5, 'Pedro Almeida');
+INSERT INTO Clientes (id_cliente, nome_cliente) VALUES (1, 'Cliente A'), (2, 'Cliente B'), (3, 'Cliente C'), (4, 'Cliente D'), (5, 'Cliente E'), (6, 'Cliente F'), (7, 'Cliente G'), (8, 'Cliente H'), (9, 'Cliente I'), (10, 'Cliente J');
+INSERT INTO Vendas (id_venda, id_vendedor, id_cliente, valor_venda) VALUES (1, 1, 1, 3000.00), (2, 1, 2, 4000.00), (3, 1, 3, 5000.00), (4, 1, 4, 3000.00), (5, 2, 5, 7000.00), (6, 2, 6, 4000.00), (7, 3, 7, 15000.00), (8, 3, 8, 2000.00), (9, 3, 9, 8000.00), (10, 4, 10, 11000.00), (11, 5, 1, 12000.00), (12, 5, 2, 3000.00), (13, 5, 5, 1500.00), (14, 1, 6, 9000.00), (15, 2, 7, 10500.00);
+
+CONSULTA SQL DE REFERÊNCIA:
+SELECT v.nome_vendedor, SUM(ve.valor_venda) AS total_faturamento FROM Vendedores v JOIN Vendas ve ON v.id_vendedor = ve.id_vendedor GROUP BY v.nome_vendedor HAVING COUNT(DISTINCT ve.id_cliente) >= 5 AND SUM(ve.valor_venda) > 10000.00;","ENUNCIADO:
+Uma empresa está planejando uma campanha promocional e deseja identificar todos os clientes elegíveis. Para isso, a empresa precisa listar cada cliente, o valor total que eles gastaram e a bonificação que cada um conquistou. Caso um cliente não tenha realizado compras, ele deve aparecer na lista com bonificação igual a zero. Escreva uma consulta SQL que atenda a esses requisitos.
+
+ESQUEMA DAS TABELAS (CREATE TABLE):
+CREATE TABLE Clientes (id_cliente INT PRIMARY KEY, nome_cliente VARCHAR(100));
+
+CREATE TABLE Compras (id_compra INT PRIMARY KEY, id_cliente INT, valor_total DECIMAL, FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente));
+
+CREATE TABLE Campanhas (id_campanha INT PRIMARY KEY, id_cliente INT, bonificacao DECIMAL, FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente));
+
+COMANDOS DE INSERÇÃO (INSERT):
+INSERT INTO Clientes (id_cliente, nome_cliente) VALUES (1, 'João Silva'), (2, 'Maria Oliveira'), (3, 'Pedro Santos'), (4, 'Ana Costa'), (5, 'Lucas Pereira'), (6, 'Juliana Almeida'), (7, 'Tiago Gomes'), (8, 'Fernanda Rocha'), (9, 'Marcos Lima'), (10, 'Patrícia Martins');
+INSERT INTO Compras (id_compra, id_cliente, valor_total) VALUES (1, 1, 150.00), (2, 2, 200.00), (3, 3, 0.00), (4, 4, 300.00), (5, 5, 0.00), (6, 6, 250.00), (7, 7, 100.00), (8, 8, 0.00), (9, 9, 400.00), (10, 10, 50.00);
+INSERT INTO Campanhas (id_campanha, id_cliente, bonificacao) VALUES (1, 1, 15.00), (2, 2, 20.00), (3, 3, 0.00), (4, 4, 30.00), (5, 5, 0.00), (6, 6, 25.00), (7, 7, 10.00), (8, 8, 0.00), (9, 9, 40.00), (10, 10, 5.00);
+
+CONSULTA SQL DE REFERÊNCIA:
+SELECT c.nome_cliente, COALESCE(SUM(comp.valor_total), 0) AS total_gasto, COALESCE(SUM(cam.bonificacao), 0) AS bonificacao_total FROM Clientes c LEFT JOIN Compras comp ON c.id_cliente = comp.id_cliente LEFT JOIN Campanhas cam ON c.id_cliente = cam.id_cliente GROUP BY c.id_cliente;",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Usaria,"Enunciado direto, especifica exatamente as colunas de saída e a ordenação. A massa de dados cobre bem os casos de borda (notas canceladas, venda fora do período, vendedor inativo e clientes repetidos para validar o COUNT DISTINCT).",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Usaria,"O enunciado define claramente as faixas de bonificação, as colunas de saída e a ordenação. O esquema e os INSERTs testam bem os casos críticos: cliente ativo elegível sem compras no período (para validar o LEFT JOIN e o filtro de data no ON), vendas fora da vigência, cliente inativo e cliente de outro segmento.",Sim,Mais ou menos,Sim,Sim,Sim,Sim,Sim,Com ajustes,"O enunciado pede o desempenho no mês de agosto e fala em faturamento líquido, mas a tabela Vendas não tem coluna de data nem de desconto. Além disso, a tabela Clientes foi criada no esquema, mas não é usada na consulta e não tem utilidade na questão. Falta especificar também se a contagem de clientes atendidos deve aparecer nas colunas de saída ou só no HAVING.",Sim,Sim,Sim,Não,Não,Não,Não,Não usaria,"A consulta de referência não usa CASE WHEN em nenhum momento, fugindo do conceito solicitado — a tabela Campanhas já entrega o valor da bonificação pronto por cliente em vez de calcular a partir das compras. Além disso, fazer dois LEFT JOIN seguidos em tabelas 1:N (Clientes com Compras e Campanhas) e aplicar SUM() nas duas gera duplicação de valores se houver mais de um registro por cliente. Nos INSERTs, todos os 10 clientes têm registro em Compras (mesmo com valor 0.00), então nenhum cliente ficou de fato sem registro na tabela filha para testar o LEFT JOIN.","Não, são exercícios distintos",Sim,Com ajustes,"Os dois primeiros exercícios estão prontos para uso e exigem raciocínio sobre regras reais de negócio (descontos, datas no ON do LEFT JOIN, CASE WHEN e casos de borda nos INSERTs). Já os dois últimos ficaram bem mais simples e precisam de correção estrutural antes de ir para uma lista, pois faltam colunas pedidas no enunciado e há problemas de modelagem na consulta de referência.",Faltou algo,"Faltou um campo para definir o dialeto/SGBD alvo (ex: Oracle, PostgreSQL, MySQL ou SQLite), pois a sintaxe de datas, funções de nulos e tipos de dados muda bastante entre eles. Também ajudaria ter um campo opcional para restrições ou regras específicas (como exigir ordenação, especificar colunas de saída ou indicar casos de borda que devem constar na massa de testes).","O verificador automático precisa garantir que todos os conceitos pedidos no parâmetro sejam realmente usados na consulta de referência (como aconteceu com a ausência do CASE WHEN no quarto exercício) e cruzar o enunciado com o esquema das tabelas para não pedir filtros sem coluna correspondente (como filtro por mês sem coluna de data). Além disso, deveria validar a massa de testes para assegurar que os casos de borda existam de fato nos INSERTs (por exemplo, clientes sem nenhum registro na tabela filha para testar o LEFT JOIN) e evitar múltiplos LEFT JOIN em tabelas 1:N com SUM direto, que duplicam os valores.",Exercício 3;Exercício 4,De 30 a 45 minutos,"O procedimento e o questionário estão bem organizados e fáceis de seguir. Como sugestão, seria interessante permitir escolher o dialeto SQL (como Oracle, PostgreSQL ou MySQL), já que o verificador roda em SQLite e acaba restringindo a sintaxe e os tipos de dados a um padrão mais genérico."
+P3,Instituição de ensino superior,Já lecionei disciplina de Banco de Dados em curso superior;Trabalho com SQL há um ano ou mais,Com o meu nome,Sim,Conceito de JOIN,Básico,Segmento de Varejo de Medicamentos,Avaliar o perfil matemático do aluno,Conceito de de níveis de isolamento (ISOLATION LEVEL),Avançado,Segmento de serviços de segurança de TI,Avaliar o grau de amadurecimento profissional do aluno de computação.,GEMINI e ChatGPT,Não compreendi,"Crie um exercício de uma questão sobre o conceito de produto cartesiano em SQL com nível de dificuldade básico. Esse exercício deve levar em consideração o segmento de profissional de TI que atua no varejo de medicamentos e o objetivo é avaliar o perfil matemático do aluno. O exercício deve ter um enunciado, um esquema e inserção de dados e uma consulta exemplo como gabarito.","Crie um exercício de uma questão sobre o conceito de níveis de isolamento em banco de dados com nível de dificuldade avançado. Esse exercício deve levar em consideração, o segmento de serviços de segurança de TI e o objetivo é avaliar o grau de amadurecimento profissional do aluno de computação. O exercício deve ter um enunciado, um esquema e inserção de dados e um texto de exemplo como gabarito.","Exercício: Produto Cartesiano no Varejo de MedicamentosEnunciadoUma rede de farmácias está analisando a combinação de formas farmacêuticas disponíveis e faixas de dosagem padrão para planejar o cadastro inicial de um novo catálogo promocional. Na matemática, o produto cartesiano entre dois conjuntos $A$ e $B$ (denotado por $A \times B$) forma todos os pares ordenados $(a, b)$, com $a \in A$ e $b \in B$, resultando em $\vert{}A\vert{} \times \vert{}B\vert{}$ combinações.Em SQL, o produto cartesiano ocorre quando combinamos duas tabelas sem critério de junção (por exemplo, usando CROSS JOIN ou listando tabelas separadas por vírgula sem WHERE).Com base nas tabelas abaixo:Escreva uma consulta SQL que gere todas as combinações possíveis entre as formas farmacêuticas e as faixas de dosagem.Antes de executar a consulta, preveja quantas linhas serão retornadas usando o raciocínio do produto cartesiano e explique brevemente o que cada linha representa no contexto da farmácia.Esquema e Inserção de DadosSQLCREATE TABLE formas_farmaceuticas (
+    id_forma INT PRIMARY KEY,
+    descricao VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE faixas_dosagem (
+    id_dosagem INT PRIMARY KEY,
+    rotulo VARCHAR(30) NOT NULL
+);
+
+INSERT INTO formas_farmaceuticas (id_forma, descricao) VALUES
+    (1, 'Comprimido'),
+    (2, 'Capsula'),
+    (3, 'Solucao Oral');
+
+INSERT INTO faixas_dosagem (id_dosagem, rotulo) VALUES
+    (1, '250 mg'),
+    (2, '500 mg');
+Consulta Exemplo (Gabarito)1. Consulta SQL (Produto Cartesiano)SQLSELECT
+    f.descricao AS forma_farmaceutica,
+    d.rotulo AS faixa_dosagem
+FROM formas_farmaceuticas AS f
+CROSS JOIN faixas_dosagem AS d
+ORDER BY f.id_forma, d.id_dosagem;
+2. Análise Matemática e de NegócioCardinalidade (quantidade de linhas): A tabela formas_farmaceuticas possui $3$ registros e a tabela faixas_dosagem possui $2$ registros. Pelo produto cartesiano:$$3 \times 2 = 6\text{ combinações}$$Interpretação no varejo de medicamentos: Cada linha representa uma combinação teórica de apresentação e dosagem (por exemplo, Comprimido com 250 mg, Comprimido com 500 mg, e assim por diante). Na prática comercial, nem toda combinação existe ou é permitida para um mesmo princípio ativo, então o produto cartesiano serve como grade inicial de possibilidades antes de aplicar filtros ou regras de negócio.","Exercício avançado – Níveis de isolamento em bancos de dados no segmento de Segurança da Informação
+
+Tema: Controle de concorrência, níveis de isolamento e consistência transacional em sistemas críticos de segurança de TI.
+
+Nível: Avançado
+Formato: Questão discursiva com análise de cenário e interpretação de transações SQL.
+Objetivo de avaliação: Avaliar a capacidade do aluno de aplicar conceitos avançados de bancos de dados em situações reais de negócios, considerando integridade dos dados, concorrência, riscos operacionais e tomada de decisão arquitetural.
+1. Enunciado
+
+Uma empresa fictícia denominada SecureTech Solutions atua no segmento comercial de serviços de segurança da informação, oferecendo serviços de monitoramento de ambientes corporativos (SOC), gerenciamento de vulnerabilidades, resposta a incidentes e gestão de contratos de segurança cibernética.
+
+A empresa desenvolveu uma plataforma integrada para gerenciar seus contratos de prestação de serviços, controlar a alocação de analistas de segurança e registrar incidentes críticos identificados nos ambientes de seus clientes.
+
+Recentemente, a SecureTech identificou problemas de inconsistência nos dados durante períodos de alta demanda operacional. Em determinadas situações, dois processos simultâneos conseguem consultar e modificar informações relacionadas à disponibilidade de analistas e à quantidade de incidentes críticos pendentes.
+
+Um dos problemas identificados ocorreu durante a tentativa de alocação de analistas para atendimento de incidentes críticos. Dois operadores, executando transações simultaneamente, consultaram a quantidade de analistas disponíveis e realizaram alocações com base no mesmo resultado de consulta. Como consequência, a plataforma registrou uma quantidade de alocações superior à capacidade operacional disponível.
+
+Outro problema ocorreu durante a geração de relatórios gerenciais. Enquanto uma transação contabilizava os incidentes críticos pendentes, outra transação registrava novos incidentes. Dependendo do nível de isolamento utilizado, os relatórios apresentavam resultados inconsistentes.
+
+Diante desse cenário, a diretoria de tecnologia solicitou uma avaliação técnica para determinar qual nível de isolamento de transações deve ser adotado nos diferentes módulos da plataforma.
+
+Você foi contratado como consultor de arquitetura de dados da SecureTech Solutions e deverá elaborar uma análise técnica fundamentada sobre o problema.
+Questão única
+
+Considerando os conceitos de níveis de isolamento de transações em bancos de dados relacionais, analise o cenário apresentado e desenvolva uma proposta técnica para a SecureTech Solutions.
+
+Sua resposta deverá:
+
+1. Explicar como os fenômenos Dirty Read, Non-Repeatable Read, Phantom Read e Write Skew podem ocorrer no contexto apresentado, relacionando-os aos níveis de isolamento READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE.
+
+2. Analisar os riscos de utilizar níveis de isolamento mais baixos no gerenciamento de alocação de analistas e no controle de incidentes críticos, considerando as consequências comerciais, operacionais e contratuais para a empresa.
+
+3. Propor o nível de isolamento mais adequado para cada uma das seguintes operações:
+
+    Alocação de analistas para incidentes críticos.
+
+    Atualização do estado de incidentes de segurança.
+
+    Geração de relatórios gerenciais de indicadores operacionais.
+
+4. Justificar tecnicamente a escolha dos níveis de isolamento, considerando o equilíbrio entre integridade dos dados, desempenho, concorrência e escalabilidade.
+
+5. Apresentar pelo menos uma estratégia complementar ao nível de isolamento, como bloqueio explícito (SELECT FOR UPDATE), controle de versão otimista ou restrições de integridade, explicando como ela poderia reduzir os riscos identificados.
+
+Atenção: Não serão consideradas suficientes respostas que apenas apresentem definições conceituais dos níveis de isolamento. Espera-se que o aluno demonstre capacidade de análise, argumentação técnica e tomada de decisão considerando as particularidades de um ambiente empresarial de segurança da informação.
+2. Esquema do banco de dados
+
+Considere o seguinte esquema relacional, que representa parte da plataforma da SecureTech Solutions.
+
+Tabela: CLIENTE
+sql
+
+
+CREATE TABLE Cliente (
+    id_cliente INT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    segmento VARCHAR(50),
+    status_contrato VARCHAR(20)
+);
+
+Tabela: ANALISTA
+sql
+
+
+CREATE TABLE Analista (
+    id_analista INT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(50),
+    status VARCHAR(20)
+);
+
+Tabela: ALOCACAO
+sql
+
+
+CREATE TABLE Alocacao (
+    id_alocacao INT PRIMARY KEY,
+    id_analista INT NOT NULL,
+    id_cliente INT NOT NULL,
+    id_incidente INT NOT NULL,
+    data_alocacao TIMESTAMP NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    FOREIGN KEY (id_analista)
+        REFERENCES Analista(id_analista),
+    FOREIGN KEY (id_cliente)
+        REFERENCES Cliente(id_cliente)
+);
+
+Tabela: INCIDENTE
+sql
+
+
+CREATE TABLE Incidente (
+    id_incidente INT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    descricao VARCHAR(255),
+    criticidade VARCHAR(20),
+    status VARCHAR(20),
+    data_abertura TIMESTAMP,
+    FOREIGN KEY (id_cliente)
+        REFERENCES Cliente(id_cliente)
+);
+
+Tabela: CAPACIDADE_OPERACIONAL
+sql
+
+
+CREATE TABLE Capacidade_Operacional (
+    id_cliente INT PRIMARY KEY,
+    limite_analistas INT NOT NULL,
+    FOREIGN KEY (id_cliente)
+        REFERENCES Cliente(id_cliente)
+);
+
+3. Inserção de dados para execução dos testes
+
+Os dados a seguir representam uma situação inicial da operação da empresa.
+sql
+
+
+INSERT INTO Cliente VALUES
+(1, 'Banco Alfa', 'Financeiro', 'ATIVO'),
+(2, 'Hospital Vida', 'Saude', 'ATIVO'),
+(3, 'Indústria Global', 'Industrial', 'ATIVO');
+
+INSERT INTO Analista VALUES
+(101, 'Carlos Mendes', 'Resposta a Incidentes', 'ATIVO'),
+(102, 'Mariana Costa', 'Forense Digital', 'ATIVO'),
+(103, 'Pedro Santos', 'Seguranca de Redes', 'ATIVO'),
+(104, 'Ana Ribeiro', 'Threat Intelligence', 'ATIVO');
+
+INSERT INTO Capacidade_Operacional VALUES
+(1, 2),
+(2, 3),
+(3, 2);
+
+INSERT INTO Incidente VALUES
+(1001, 1, 'Tentativa de ransomware',
+ 'CRITICA', 'ABERTO', CURRENT_TIMESTAMP),
+(1002, 1, 'Acesso não autorizado',
+ 'ALTA', 'ABERTO', CURRENT_TIMESTAMP),
+(1003, 2, 'Indisponibilidade de servidor',
+ 'CRITICA', 'EM_ANALISE', CURRENT_TIMESTAMP),
+(1004, 3, 'Vazamento de credenciais',
+ 'CRITICA', 'ABERTO', CURRENT_TIMESTAMP);
+
+INSERT INTO Alocacao VALUES
+(1, 101, 1, 1001, CURRENT_TIMESTAMP, 'ATIVA'),
+(2, 102, 1, 1002, CURRENT_TIMESTAMP, 'ATIVA'),
+(3, 103, 2, 1003, CURRENT_TIMESTAMP, 'ATIVA');
+
+4. Situação prática para análise
+
+Considere que dois operadores executam simultaneamente uma operação de alocação de analistas para o cliente Banco Alfa.
+
+O limite contratual de analistas alocados simultaneamente para esse cliente é de dois profissionais.
+
+A operação de cada operador segue a seguinte lógica:
+sql
+
+
+-- Transação do Operador A
+
+BEGIN TRANSACTION;
+
+SELECT COUNT(*) AS total_alocados
+FROM Alocacao
+WHERE id_cliente = 1
+AND status = 'ATIVA';
+
+-- Caso exista disponibilidade:
+INSERT INTO Alocacao
+VALUES (
+    4, 104, 1, 1001,
+    CURRENT_TIMESTAMP, 'ATIVA'
+);
+
+COMMIT;
+
+Simultaneamente, o Operador B executa uma operação equivalente, tentando alocar outro analista para o mesmo cliente.
+
+Considere que ambos os operadores realizam a consulta antes que qualquer um deles confirme a inserção.
+
+Analise como o banco de dados poderá se comportar dependendo do nível de isolamento configurado.
+
+Atenção especial deve ser dada ao fato de que o limite contratual é uma regra de negócio que precisa ser respeitada mesmo em situações de concorrência.
+5. Gabarito esperado – Texto de referência
+
+O problema apresentado pela SecureTech Solutions demonstra a importância dos níveis de isolamento no gerenciamento de transações em ambientes corporativos que exigem elevada confiabilidade e integridade das informações.
+
+Em um sistema de segurança da informação, inconsistências nos dados não representam apenas problemas técnicos. Elas podem comprometer o cumprimento de acordos de nível de serviço (SLA), provocar alocações inadequadas de profissionais, atrasar respostas a incidentes e gerar prejuízos financeiros e reputacionais.
+
+O fenômeno Dirty Read ocorre quando uma transação consegue consultar dados modificados por outra transação que ainda não realizou o COMMIT. Caso a segunda transação execute um ROLLBACK, a primeira terá utilizado informações que nunca foram efetivamente confirmadas. Esse comportamento pode ocorrer no nível READ UNCOMMITTED, dependendo do SGBD.
+
+O Non-Repeatable Read acontece quando uma transação realiza duas consultas sobre o mesmo registro e obtém resultados diferentes porque outra transação modificou e confirmou os dados entre as consultas. No contexto da SecureTech, isso poderia ocorrer durante a análise do estado de um incidente, caso seu status fosse alterado por outro operador.
+
+O Phantom Read ocorre quando uma transação executa novamente uma consulta que utiliza determinado critério e encontra novos registros que não estavam presentes na primeira execução. Um exemplo seria a contabilização de incidentes críticos pendentes enquanto outro processo registra novos incidentes que atendem ao mesmo filtro.
+
+Já o Write Skew representa um problema mais sofisticado de concorrência. Ele ocorre quando duas transações leem um mesmo conjunto de informações, tomam decisões individualmente válidas e modificam registros diferentes, produzindo, em conjunto, um estado que viola uma regra de negócio. Esse fenômeno pode ocorrer em implementações que utilizam isolamento baseado em snapshots, como algumas implementações de REPEATABLE READ ou SNAPSHOT ISOLATION.
+
+No cenário de alocação de analistas, os dois operadores podem consultar simultaneamente a quantidade de profissionais alocados e identificar uma disponibilidade que, individualmente, parece válida. Entretanto, se ambos realizarem suas inserções sem um mecanismo adequado de controle de concorrência, poderão ultrapassar o limite contratual estabelecido.
+
+É importante observar que os níveis de isolamento apresentam comportamentos diferentes conforme o SGBD. Em particular, o REPEATABLE READ não possui exatamente a mesma semântica em todos os bancos de dados relacionais.
+
+Para a SecureTech, recomenda-se uma abordagem diferenciada conforme a finalidade de cada operação.
+
+Na alocação de analistas, recomenda-se utilizar SERIALIZABLE ou uma estratégia equivalente de serialização das operações concorrentes. Uma alternativa é bloquear explicitamente o registro de capacidade operacional do cliente utilizando SELECT FOR UPDATE, garantindo que apenas uma transação por vez possa validar e modificar a disponibilidade correspondente.
+
+Na atualização do estado de incidentes, o READ COMMITTED pode ser suficiente quando combinado com atualizações condicionais, controle de versão e regras de transição de estados. Isso evita a necessidade de aplicar o nível mais restritivo em todas as operações do sistema.
+
+Para a geração de relatórios gerenciais, recomenda-se utilizar uma estratégia que garanta uma visão consistente dos dados durante a leitura. Dependendo do SGBD, o REPEATABLE READ, o SNAPSHOT ISOLATION ou uma réplica analítica podem atender a esse requisito, evitando que alterações concorrentes produzam relatórios inconsistentes.
+
+Além disso, a utilização de restrições de integridade, mecanismos de bloqueio e controle otimista de concorrência pode complementar os níveis de isolamento.
+
+Uma solução arquitetural mais robusta seria centralizar a validação da capacidade operacional em uma transação controlada, impedindo que diferentes processos realizem alocações independentes sem verificar novamente a disponibilidade.
+
+Portanto, a escolha do nível de isolamento não deve considerar exclusivamente a consistência dos dados, mas também o desempenho, a escalabilidade e as características das regras de negócio.
+
+Conclui-se que a SecureTech deve adotar uma política de isolamento orientada à criticidade das operações, utilizando mecanismos mais rigorosos para processos que envolvem limites contratuais e integridade operacional, sem impor desnecessariamente o custo de SERIALIZABLE a todas as transações.
+6. Critérios de avaliação do aluno
+
+A questão deve avaliar não apenas o conhecimento conceitual, mas principalmente a maturidade profissional demonstrada na resolução de problemas de arquitetura de dados.
+
+Critério
+	
+
+Pontuação
+
+Compreensão dos fenômenos de concorrência e isolamento
+	
+
+2,0
+
+Capacidade de identificar riscos operacionais e comerciais
+	
+
+1,5
+
+Adequação das escolhas dos níveis de isolamento
+	
+
+2,0
+
+Qualidade da argumentação técnica e arquitetural
+	
+
+2,0
+
+Proposição de mecanismos complementares de integridade
+	
+
+1,5
+
+Visão sistêmica, escalabilidade e maturidade profissional
+	
+
+1,0
+
+Total
+	
+
+10,0
+7. Indicadores de maturidade profissional
+
+A interpretação das respostas pode considerar três níveis de maturidade:
+
+- Maturidade técnica básica: o aluno conhece as definições dos níveis de isolamento, mas apresenta dificuldade em relacioná-las aos problemas concretos da empresa.
+
+- Maturidade técnica intermediária: o aluno identifica os problemas de concorrência, propõe níveis de isolamento adequados e compreende os impactos sobre o desempenho e a consistência.
+
+- Maturidade técnica avançada: o aluno demonstra visão arquitetural, reconhece limitações específicas dos SGBDs, identifica anomalias complexas como Write Skew, propõe estratégias complementares de concorrência e relaciona decisões técnicas aos riscos contratuais, financeiros e operacionais do negócio.
+
+Observação para o professor: o diferencial desta questão está em avaliar se o aluno compreende que escolher SERIALIZABLE para todas as operações não representa necessariamente uma boa arquitetura. Um profissional maduro precisa saber identificar onde a consistência rigorosa é indispensável e onde mecanismos alternativos podem garantir integridade com menor impacto sobre a concorrência e a escalabilidade.
+","Exercício gerado
+
+JOIN · básico · segmento comercial varejo de medicamentos
+Enunciado
+Copiar
+
+Uma rede de farmácias deseja analisar o desempenho de suas vendas. Escreva uma consulta SQL que retorne o nome de cada medicamento, o nome do farmacêutico responsável pela venda e o total de unidades vendidas para cada medicamento, exibindo apenas as vendas que ultrapassaram 50 unidades.
+
+Esquema (CREATE TABLE)
+Copiar
+
+CREATE TABLE Medicamentos (id_medicamento INT PRIMARY KEY, nome_medicamento VARCHAR(100));
+
+CREATE TABLE Farmaceuticos (id_farmaceutico INT PRIMARY KEY, nome_farmaceutico VARCHAR(100));
+
+CREATE TABLE Vendas (id_venda INT PRIMARY KEY, id_medicamento INT, id_farmaceutico INT, unidades_vendidas INT, FOREIGN KEY (id_medicamento) REFERENCES Medicamentos(id_medicamento), FOREIGN KEY (id_farmaceutico) REFERENCES Farmaceuticos(id_farmaceutico));
+
+Dados de exemplo (INSERT)
+Copiar
+
+INSERT INTO Medicamentos (id_medicamento, nome_medicamento) VALUES (1, 'Paracetamol'), (2, 'Ibuprofeno'), (3, 'Amoxicilina'), (4, 'Dipirona'), (5, 'Omeprazol'), (6, 'Loratidina'), (7, 'Cetirizina'), (8, 'Simeticona'), (9, 'Ranitidina'), (10, 'Diazepam');
+INSERT INTO Farmaceuticos (id_farmaceutico, nome_farmaceutico) VALUES (1, 'Carlos Silva'), (2, 'Ana Souza'), (3, 'Juliano Pereira'), (4, 'Maria Oliveira'), (5, 'Roberto Lima'), (6, 'Fernanda Costa'), (7, 'Juliana Mendes'), (8, 'André Santos'), (9, 'Tatiane Rocha'), (10, 'Lucas Almeida');
+INSERT INTO Vendas (id_venda, id_medicamento, id_farmaceutico, unidades_vendidas) VALUES (1, 1, 1, 60), (2, 2, 2, 45), (3, 1, 3, 70), (4, 3, 4, 30), (5, 4, 5, 80), (6, 5, 6, 20), (7, 6, 7, 55), (8, 7, 8, 25), (9, 8, 9, 90), (10, 9, 10, 40);
+
+Consulta de referência
+Copiar
+
+SELECT m.nome_medicamento, f.nome_farmaceutico, SUM(v.unidades_vendidas) AS total_unidades_vendidas FROM Medicamentos m JOIN Vendas v ON m.id_medicamento = v.id_medicamento JOIN Farmaceuticos f ON v.id_farmaceutico = f.id_farmaceutico GROUP BY m.nome_medicamento, f.nome_farmaceutico HAVING SUM(v.unidades_vendidas) > 50;
+
+","Exercício gerado
+
+ISOLATION LEVEL · avançado · O segmento de serviços de segurança de TI
+Enunciado
+Copiar
+
+Uma empresa de segurança de TI está analisando os dados de serviços prestados a clientes para entender a efetividade de suas operações. Escreva uma consulta SQL que retorne o nome de cada cliente e a soma total dos pagamentos realizados por eles, exibindo apenas aqueles que realizaram pagamentos acima de um determinado valor total, considerando a possibilidade de concorrência nas transações.
+
+Esquema (CREATE TABLE)
+Copiar
+
+CREATE TABLE Clientes (id_cliente INT PRIMARY KEY, nome_cliente VARCHAR(100));
+
+CREATE TABLE Servicos (id_servico INT PRIMARY KEY, descricao_servico VARCHAR(200));
+
+CREATE TABLE Pagamentos (id_pagamento INT PRIMARY KEY, id_cliente INT, id_servico INT, valor_pago DECIMAL(10, 2), FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente), FOREIGN KEY (id_servico) REFERENCES Servicos(id_servico));
+
+Dados de exemplo (INSERT)
+Copiar
+
+INSERT INTO Clientes (id_cliente, nome_cliente) VALUES (1, 'Alice'), (2, 'Bob'), (3, 'Carlos'), (4, 'Daniela'), (5, 'Eduardo'), (6, 'Fernanda'), (7, 'Gustavo'), (8, 'Helena'), (9, 'Igor'), (10, 'Juliana');
+INSERT INTO Servicos (id_servico, descricao_servico) VALUES (1, 'Monitoramento de Rede'), (2, 'Teste de Penetração'), (3, 'Consultoria em Segurança'), (4, 'Treinamento de Segurança'), (5, 'Auditoria de Sistemas'), (6, 'Resposta a Incidentes'), (7, 'Análise de Vulnerabilidades'), (8, 'Gerenciamento de Risco'), (9, 'Segurança de Aplicações'), (10, 'Gerenciamento de Identidade');
+INSERT INTO Pagamentos (id_pagamento, id_cliente, id_servico, valor_pago) VALUES (1, 1, 1, 1500.00), (2, 1, 3, 2000.00), (3, 2, 2, 3000.00), (4, 3, 4, 2500.00), (5, 4, 5, 4000.00), (6, 5, 6, 3500.00), (7, 6, 1, 500.00), (8, 7, 2, 800.00), (9, 8, 2, 6000.00), (10, 9, 3, 700.00), (11, 10, 4, 2000.00), (12, 1, 5, 4500.00), (13, 2, 6, 1000.00), (14, 3, 7, 3000.00), (15, 4, 8, 2500.00);
+
+Consulta de referência
+Copiar
+
+SELECT c.nome_cliente, SUM(p.valor_pago) AS total_pagamentos FROM Clientes c JOIN Pagamentos p ON c.id_cliente = p.id_cliente GROUP BY c.id_cliente HAVING SUM(p.valor_pago) > 3000.00;
+
+",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Com ajustes,"Os exemplos SQL deveriam apresentar mais de uma forma de efetuar um produto cartesiano co o mesmo conjunto de tabelas, pois assim é mais didático para o aluno, além de demonstrar situações em que a consulta SQL daria um erro, para que o aluno tivesse uma noção dos erros.",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Com ajustes,"Nesse caso faria exemplos de comparação, por ser um conceito avançado, exige que o aluno veja na prática os cenários para poder compreender o exemplo.",Sim,Sim,Sim,Sim,Sim,Sim,Sim,Com ajustes,Apresentaria mais exemplos de teste,Sim,Sim,Sim,Sim,Não,Não,Sim,Não usaria,O resultado foi totalmente diferente do que pedi no prompt,"Sim, são variações da mesma questão",Sim,Usaria,Os conjuntos levam em consideração o uso de SQL para compreensão de conceitos teóricos de projetos de banco de dados relacionais.,"Sim, foram suficientes",,"Para aulas, é necessário o uso de mais exemplos de cada consulta, inclusive demonstrando consultas que estão corretas e consultas que estão erradas, comentando os erros e corrigindo-as.",Exercício 1;Exercício 2;Exercício 3;Exercício 4,De 30 a 45 minutos,"Nenhum comentário a mais, porém, foi intuitivo, para não dizer, didático."
