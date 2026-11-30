@@ -28,7 +28,9 @@ exercícios de SQL a partir de um template de prompt estruturado:
 
 Cada participante gerou exercícios por meio de um prompt próprio e por meio da
 arquitetura, a partir dos mesmos parâmetros, e avaliou em seguida os quatro
-resultados sem saber qual caminho produziu cada um.
+resultados. O desenho não prevê cegamento: como o próprio participante elabora o
+prompt da primeira condição, ele conhece a origem de parte dos exercícios que
+avalia. Essa limitação está registrada na Seção 5.8 da monografia.
 
 ## Conteúdo
 
